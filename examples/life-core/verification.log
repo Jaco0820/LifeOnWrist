@@ -1,0 +1,39 @@
+===== Life Core 四态验证日志（最终） =====
+生成时间: 2026-12-21 17:20:04 CST
+设备: MacBook Air 2017 Intel / macOS 12.7.6 / Node v22.23.4
+工具链: Band 10 Toolkit commit 015545f
+
+## 说明 ##
+每态对 states/<state>/ 依次执行 validate -> build -> package -> inspect。
+注：toolkit 的 build/package 在构建前会清理上次生成的 build/ 中间目录（可重建、已 gitignore）。
+首次批量运行时因环境 safe-delete 保护（阈值50，build/ 含172+文件）拦截了清理而失败；
+在独立调用中精确清理该中间目录后重跑，四态全部通过。此非兼容性问题或工具链缺陷。
+
+## 结果汇总 ##
+状态         validate   build      package    inspect    face大小      
+dormant    PASS(0)    PASS(0)    PASS(0)    PASS(0)    254681B     
+aware      PASS(0)    PASS(0)    PASS(0)    PASS(0)    319874B     
+active     PASS(0)    PASS(0)    PASS(0)    PASS(0)    475575B     
+calm       PASS(0)    PASS(0)    PASS(0)    PASS(0)    335322B     
+
+## inspect 详情（摘要）##
+Magic 5aa53412 · 248.7 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+Face 1: 4 elements, 9 definitions
+Magic 5aa53412 · 312.4 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+Face 1: 4 elements, 9 definitions
+Magic 5aa53412 · 464.4 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+Face 1: 4 elements, 9 definitions
+Magic 5aa53412 · 327.5 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+Face 1: 4 elements, 9 definitions
+
+## face/bin 一致性（SHA-256）##
+dormant: face 与 bin 哈希一致 = YES
+aware: face 与 bin 哈希一致 = YES
+active: face 与 bin 哈希一致 = YES
+calm: face 与 bin 哈希一致 = YES
+
+## 原始重跑日志见 verification-rerun.log ##

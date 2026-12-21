@@ -1,0 +1,230 @@
+{
+  "$schema": "../../schemas/layout.schema.json",
+  "formatVersion": 1,
+  "canvas": {
+    "width": 212,
+    "height": 520,
+    "clip": "pill"
+  },
+  "assets": {
+    "digitSets": {
+      "clock": {
+        "digits": [
+          "assets/digits/0.svg",
+          "assets/digits/1.svg",
+          "assets/digits/2.svg",
+          "assets/digits/3.svg",
+          "assets/digits/4.svg",
+          "assets/digits/5.svg",
+          "assets/digits/6.svg",
+          "assets/digits/7.svg",
+          "assets/digits/8.svg",
+          "assets/digits/9.svg"
+        ],
+        "minus": "assets/digits/minus.svg"
+      },
+      "small": {
+        "digits": [
+          "assets/digits/s-0.svg",
+          "assets/digits/s-1.svg",
+          "assets/digits/s-2.svg",
+          "assets/digits/s-3.svg",
+          "assets/digits/s-4.svg",
+          "assets/digits/s-5.svg",
+          "assets/digits/s-6.svg",
+          "assets/digits/s-7.svg",
+          "assets/digits/s-8.svg",
+          "assets/digits/s-9.svg"
+        ],
+        "minus": "assets/digits/s-minus.svg"
+      },
+      "aod": {
+        "digits": [
+          "assets/digits/0.svg",
+          "assets/digits/1.svg",
+          "assets/digits/2.svg",
+          "assets/digits/3.svg",
+          "assets/digits/4.svg",
+          "assets/digits/5.svg",
+          "assets/digits/6.svg",
+          "assets/digits/7.svg",
+          "assets/digits/8.svg",
+          "assets/digits/9.svg"
+        ],
+        "minus": "assets/digits/minus.svg"
+      }
+    }
+  },
+  "normal": {
+    "background": "#000000",
+    "widgets": [
+      {
+        "id": "hours",
+        "label": "Hours",
+        "type": "number",
+        "source": "hour",
+        "digitSet": "clock",
+        "digits": 2,
+        "align": "left",
+        "spacing": 2,
+        "leadingZero": true,
+        "x": 42,
+        "y": 54,
+        "z": 6
+      },
+      {
+        "id": "colon",
+        "label": "Separator",
+        "type": "image",
+        "asset": "assets/decor/colon.svg",
+        "x": 104,
+        "y": 54,
+        "z": 6,
+        "locked": true
+      },
+      {
+        "id": "minutes",
+        "label": "Minutes",
+        "type": "number",
+        "source": "minute",
+        "digitSet": "clock",
+        "digits": 2,
+        "align": "left",
+        "spacing": 2,
+        "leadingZero": true,
+        "x": 120,
+        "y": 54,
+        "z": 6
+      },
+      {
+        "id": "state-label",
+        "label": "State name",
+        "type": "image",
+        "asset": "assets/decor/label.svg",
+        "x": 46,
+        "y": 126,
+        "z": 2,
+        "locked": true
+      },
+      {
+        "id": "divider",
+        "label": "Divider",
+        "type": "image",
+        "asset": "assets/decor/divider.svg",
+        "x": 36,
+        "y": 152,
+        "z": 2,
+        "locked": true
+      },
+      {
+        "id": "core",
+        "label": "Animated life core",
+        "type": "animation",
+        "frames": [
+          "assets/core/frame-00.png",
+          "assets/core/frame-01.png",
+          "assets/core/frame-02.png",
+          "assets/core/frame-03.png",
+          "assets/core/frame-04.png",
+          "assets/core/frame-05.png",
+          "assets/core/frame-06.png",
+          "assets/core/frame-07.png",
+          "assets/core/frame-08.png",
+          "assets/core/frame-09.png",
+          "assets/core/frame-10.png",
+          "assets/core/frame-11.png",
+          "assets/core/frame-12.png",
+          "assets/core/frame-13.png",
+          "assets/core/frame-14.png",
+          "assets/core/frame-15.png"
+        ],
+        "intervalMs": 220,
+        "repeat": 0,
+        "x": 20,
+        "y": 172,
+        "z": 4
+      },
+      {
+        "id": "battery-icon",
+        "label": "Battery",
+        "type": "image",
+        "asset": "assets/decor/battery.svg",
+        "x": 34,
+        "y": 466,
+        "z": 3,
+        "locked": true
+      },
+      {
+        "id": "battery-value",
+        "label": "Battery %",
+        "type": "number",
+        "source": "battery",
+        "digitSet": "small",
+        "digits": 3,
+        "align": "left",
+        "spacing": 1,
+        "leadingZero": false,
+        "x": 66,
+        "y": 468,
+        "z": 3
+      }
+    ]
+  },
+  "aod": {
+    "enabled": true,
+    "background": "#000000",
+    "widgets": [
+      {
+        "id": "aod-hours",
+        "label": "AOD hours",
+        "type": "number",
+        "source": "hour",
+        "digitSet": "aod",
+        "digits": 2,
+        "align": "left",
+        "spacing": 2,
+        "leadingZero": true,
+        "x": 42,
+        "y": 214,
+        "z": 1,
+        "opacity": 0.55
+      },
+      {
+        "id": "aod-colon",
+        "label": "AOD separator",
+        "type": "image",
+        "asset": "assets/decor/colon.svg",
+        "x": 104,
+        "y": 214,
+        "z": 1,
+        "locked": true,
+        "opacity": 0.45
+      },
+      {
+        "id": "aod-minutes",
+        "label": "AOD minutes",
+        "type": "number",
+        "source": "minute",
+        "digitSet": "aod",
+        "digits": 2,
+        "align": "left",
+        "spacing": 2,
+        "leadingZero": true,
+        "x": 120,
+        "y": 214,
+        "z": 1,
+        "opacity": 0.55
+      },
+      {
+        "id": "aod-core",
+        "label": "AOD core outline",
+        "type": "image",
+        "asset": "assets/aod/core.svg",
+        "x": 20,
+        "y": 300,
+        "z": 2,
+        "locked": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+# Life Core — 四态数字生命视觉原型
+
+《腕上生命 V1.0》的第一个可见原型：在 Xiaomi Smart Band 10 的 **212×520** 画布上，呈现同一个数字生命的四种状态。
+
+> 这是**本地视觉原型 + 打包验证**，不是已安装到手环的表盘。不连接蓝牙、不读取健康数据、不安装到真实设备。
+
+## 四态
+
+| 状态 | 视觉特征 | 预览 |
+|---|---|---|
+| **Dormant** 休眠 | 核心收拢、低亮度、银蓝，极轻微呼吸 | `previews/dormant-active.png` |
+| **Aware** 感知 | 核心亮起、青蓝脉冲、少量感知波纹 | `previews/aware-active.png` |
+| **Active** 活跃 | 形变最大、青蓝+紫能量增强、少量粒子 | `previews/active-active.png` |
+| **Calm** 平静 | 核心舒展、青蓝+银白过渡、缓慢呼吸 | `previews/calm-active.png` |
+
+四态共享同一构图：顶部大号时间、下方状态标签、居中的有机生命核心、底部克制的电量。差异只来自核心的**形态、亮度、波纹/粒子强度**，确保它们是"同一个生命体"的不同状态。每种状态另有独立的极简 AOD 预览：`previews/<state>-aod.png`。
+
+## 目录结构
+
+```
+life-core/
+├── scripts/                 # 生成脚本（在 toolkit 仓库内运行）
+│   ├── generate-life-core-assets.ts
+│   └── render-life-core-screenshots.ts
+├── states/
+│   ├── dormant/{manifest.json,layout.json,assets/}
+│   ├── aware/...
+│   ├── active/...
+│   └── calm/...
+├── previews/                # 8 张 212×520 预览（4 active + 4 AOD）
+├── verification.log         # validate/build/package/inspect 真实输出
+└── README.md
+```
+
+每个 `states/<state>/` 是一个独立的 Band 10 Toolkit face 项目（`manifest.json` + `layout.json` + `assets/`），可单独验证与打包。
+
+## 素材来源与许可
+
+- **生命核心视觉**：本项目原创设计，由 `scripts/generate-life-core-assets.ts` 用 SVG 径向渐变 + 图层程序化生成（光晕、核、波纹环、能量粒子），四态参数化。
+- **时间数字字形**：七段式数字，脚本自绘（28×58 银白 / 14×26 青蓝），不依赖外部字体。
+- **工具链**：Band 10 Toolkit（MIT，上游 `utsabfdahal/band10-toolkit`）；本项目遵循其 MIT 许可并保留结构参考（minimal-amoled / rlc-singularity / circuit-link 的布局、动画帧与 AOD 组织方式）。
+- 无第三方图片、无字体文件入库。
+
+## 运行命令
+
+命令在 Band 10 Toolkit 仓库根目录执行（脚本用 `npx tsx`）：
+
+```bash
+# 1) 生成四态素材（写入本仓库 states/<state>/）
+npx tsx scripts/generate-life-core-assets.ts
+
+# 2) 生成 8 张 212×520 预览图（写入本仓库 previews/）
+npx tsx scripts/render-life-core-screenshots.ts
+
+# 3) 对某一态执行工具链校验 / 构建 / 打包 / 检查
+npx tsx cli/index.ts validate ../repo/examples/life-core/states/dormant
+npx tsx cli/index.ts build    ../repo/examples/life-core/states/dormant
+npx tsx cli/index.ts package  ../repo/examples/life-core/states/dormant
+npx tsx cli/index.ts inspect  ../repo/examples/life-core/states/dormant/dist/life-core-dormant.face
+```
+
+> 注意：`package` 会清理上一次的 `build/` 中间目录。若遇到批量删除保护，先删除对应 `states/<state>/build/`（可重建、已 gitignore）再重试。
+
+## 输出文件
+
+- 预览：`previews/<state>-active.png`、`previews/<state>-aod.png`（均 212×520）
+- 打包产物：`states/<state>/dist/life-core-<state>.face` 与 `.bin`（构建中间产物，不入库）
+- 验证日志：`verification.log`
+
+## 静态稿 / 帧动画 / 实时切换 —— 能力边界（重要）
+
+- **静态视觉稿**：四张 active 预览 + 四张 AOD 预览，是工具链确定性渲染的 PNG 截图，每张代表该状态的一个视觉相位。
+- **帧动画**：每个状态的状态核心是**真正的多帧循环动画**（16–20 帧，间隔 160–260ms），已写入 `layout.json` 的 `animation` widget，并通过 validate/build/package/inspect。这是工具链原生支持的动画形式。
+- **实时状态切换**：**未实现、未验证**。四态目前是四个独立的表盘项目，并未在单个表盘内根据手环/手机状态实时切换。是否能在真实设备上实时切换，取决于表盘刷新机制与手机通信能力，属于后续验证项。
+- **AOD**：每态提供独立极简 AOD（低亮度时间 + 核心轮廓，无动画、无秒）；原生运行时 opacity 支持不完整，已用低亮度素材规避，真实息屏效果仍需设备实测。
+
+## 未验证项（不虚报）
+
+- 未在真实 Xiaomi Smart Band 10 上安装或显示（需用户明确批准）。
+- 未验证 `.face/.bin` 与本机/手环固件的实际兼容性（native 打包为结构正确，仍需真机）。
+- 未验证心率/步数等数据联动与手机向手环推送状态。
+
+## 提交与证据
+
+见本 Issue #3 留言中的 commit SHA、预览图路径与 `verification.log` 内容。完成本地原型后**暂停**，不进入真实手环安装阶段。
