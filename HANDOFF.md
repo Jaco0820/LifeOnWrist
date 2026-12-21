@@ -1,7 +1,8 @@
 # HANDOFF — 项目封存与恢复入口
 
 > **封存时间**：2026-12-21 22:20（GMT+8）
-> **封存时 main commit**：见 `handoff/snapshot.json` 的 `repo.head`（本文件提交后即为其自身所在 commit）
+> **封存起点 main commit**：`3d73c908ca818a2e38eb81b7f6aa8ee1a9368aa7`（封存前的最后一次开发提交）
+> **封存包提交**：用 `git log -1` 查看（本文件所在提交）；机器可读信息在 `handoff/snapshot.json` 的 `repo.head_at_seal_start` 等字段
 > **状态**：🔒 已封存（暂停开发，非终止）。所有资料都在本仓库，恢复时**只需读取本文件**即可继续。
 > **封存范围**：P0–P3 的仓库内工作 + Issue #1/#3/#4/#5/#6/#7 全部完成；P4 真机安装及之后阶段未开始。
 
