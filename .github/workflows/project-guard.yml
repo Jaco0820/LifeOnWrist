@@ -1,0 +1,56 @@
+name: 项目基础检查
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-guard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: 检查项目文档与进度报告
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate required collaboration files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in README.md coordination/PROTOCOL.md coordination/INBOX_WORKBUDDY.md progress/REPORT_TEMPLATE.md workbuddy/POLLING_SETUP.md; do
+            test -s "$file" || { echo "::error file=$file::Required file missing or empty"; exit 1; }
+          done
+          echo "Required collaboration files exist."
+
+      - name: Validate latest progress report when present
+        shell: python
+        run: |
+          from pathlib import Path
+          report = Path("progress/latest.md")
+          if not report.exists():
+              print("No progress/latest.md yet; report check skipped.")
+              raise SystemExit(0)
+          text = report.read_text(encoding="utf-8")
+          required = [
+              "## 本轮目标",
+              "## 已完成",
+              "## 验证结果",
+              "## 遗留问题与风险",
+              "## 下一步",
+          ]
+          missing = [heading for heading in required if heading not in text]
+          if missing:
+              print("Missing required report sections:")
+              for heading in missing:
+                  print(f" - {heading}")
+              raise SystemExit(1)
+          print("Progress report structure is valid.")
