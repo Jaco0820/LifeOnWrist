@@ -1,0 +1,13 @@
+
+> band10-toolkit@0.1.0 preview
+> tsx cli/index.ts preview examples/minimal-amoled
+
+✓ Synced preview project to /Users/leibao/LifeOnWrist/band10-toolkit/preview/public/project
+
+> preview@0.0.0 dev
+> vite --host 127.0.0.1 --port 5173
+
+
+  VITE v8.1.4  ready in 1994 ms
+
+  ➜  Local:   http://127.0.0.1:5173/

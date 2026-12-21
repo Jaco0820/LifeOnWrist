@@ -1,0 +1,29 @@
+
+> band10-toolkit@0.1.0 inspect
+> tsx cli/index.ts inspect examples/minimal-amoled/dist/carbon-signal.face
+
+Carbon Signal · ID 260714010
+Magic 5aa53412 · 51.8 KiB · 2 face record(s) · legacy layout
+Face 0: 15 elements, 37 definitions
+  [0] image-list @ 50,37 ← battery (0841)
+  [1] number @ 84,32 ← battery (0841)
+  [2] number @ 106,76 ← hour (0811)
+  [3] number @ 106,171 ← minute (1011)
+  [4] image @ 46,276
+  [5] number @ 93,298 ← month (1012)
+  [6] image @ 101,298
+  [7] number @ 119,298 ← day (1812)
+  [8] image-list @ 26,345 ← weatherCondition (3031)
+  [9] number @ 66,348 ← temperatureC (2031)
+  [10] image @ 27,399
+  [11] number @ 66,399 ← steps (0821)
+  [12] progress @ 66,429 ← stepProgress (1021)
+  [13] image @ 26,458
+  [14] number @ 66,457 ← heartRate (0822)
+Face 1: 6 elements, 15 definitions
+  [0] number @ 106,116 ← hour (0811)
+  [1] number @ 106,211 ← minute (1011)
+  [2] number @ 93,336 ← month (1012)
+  [3] image @ 101,336
+  [4] number @ 119,336 ← day (1812)
+  [5] image-list @ 93,404 ← battery (0841)

@@ -1,0 +1,170 @@
+{
+  "schema": "lifeonwrist-handoff-snapshot/1",
+  "sealed_at": "2026-12-21T22:20:00+08:00",
+  "note": "封存时的机器可读快照。恢复时以仓库当前 main、git log 与 handoff/scripts/resume-check.sh 输出为准。本文件不含任何密钥值。",
+  "repo": {
+    "slug": "Jaco0820/LifeOnWrist",
+    "url": "https://github.com/Jaco0820/LifeOnWrist",
+    "visibility": "public",
+    "branch": "main",
+    "local_path": "/Users/leibao/LifeOnWrist/repo",
+    "head_at_seal_start": "3d73c908ca818a2e38eb81b7f6aa8ee1a9368aa7",
+    "head_message": "feat(life-core): Aware V1.2 中央生命布局与 AOD 预览 (Issue #7)",
+    "remote_synced": true,
+    "worktree_clean": true,
+    "sealed_commit": "本文件所在提交，用 git log -1 查看",
+    "git_identity": "Jaco0820 <120322546+Jaco0820@users.noreply.github.com>"
+  },
+  "environment": {
+    "os": "macOS 12.7.6 (21H1320)",
+    "machine": "MacBookAir7,2 / Intel Core i5 / 8 GB",
+    "node": "v22.23.4",
+    "npm": "10.9.9",
+    "git": "2.37.1 (Apple Git-137.1)",
+    "python": "3.13.12",
+    "disk_available": "~28 GiB of 113 GiB",
+    "conclusion": "Intel Mac + macOS 12.7.6 + Node 22 全链路通过"
+  },
+  "toolkit": {
+    "name": "band10-toolkit",
+    "upstream": "https://github.com/utsabfdahal/band10-toolkit",
+    "license": "MIT (community reverse-engineered, NOT official Xiaomi SDK)",
+    "local_path": "/Users/leibao/LifeOnWrist/band10-toolkit",
+    "commit": "015545f7cacfe8904812da438b950933e3937b9a",
+    "commit_date": "2026-11-09",
+    "version": "0.1.0",
+    "sharp": "0.34.5",
+    "tsx": "4.23.1",
+    "cli": "npx tsx cli/index.ts <validate|assets|build|package|inspect|unpack|clean|preview|install|wallpaper>",
+    "canvas": "212x520 AMOLED, active + AOD, magic 5aa53412",
+    "data_sources": ["hour", "minute", "second", "day", "weekday", "month", "battery", "steps", "calories", "heartRate", "distance"],
+    "custom_scripts": [
+      "generate-life-core-assets.ts",
+      "generate-life-core-v11.ts",
+      "generate-life-core-v12.ts",
+      "render-life-core-screenshots.ts",
+      "render-life-core-v12.ts"
+    ],
+    "custom_script_authority": "examples/life-core/scripts/ (copy into toolkit/scripts/ before running)"
+  },
+  "credentials": {
+    "pat_path": "/Users/leibao/github_pat.txt",
+    "pat_type": "GitHub fine-grained PAT",
+    "pat_scopes": ["Contents: read/write", "Issues: read/write"],
+    "pat_value_in_repo": false,
+    "account": "Jaco0820",
+    "retired_account": "leobao0820 (credentials removed, do not use)",
+    "github_connector": "WorkBuddy github MCP is READ-ONLY; writes go through REST API with PAT",
+    "api_requirement": "curl --noproxy '*' -H 'Authorization: Bearer $TOKEN' -H 'Accept: application/vnd.github+json'"
+  },
+  "automations": [
+    {
+      "id": "7313afa9-ccef-4d7f-a8eb-6a359627634d",
+      "name": "LifeOnWrist Issues 定时检查（每小时）",
+      "rrule": "FREQ=HOURLY;INTERVAL=1",
+      "status_at_seal": "PAUSED",
+      "resume": "automation_update mode=update id=7313afa9-ccef-4d7f-a8eb-6a359627634d status=ACTIVE"
+    },
+    {
+      "id": "b017a7ad-5f13-4cc3-8ec4-852076315ea9",
+      "name": "WorkBuddy 每日签到与派猫猫",
+      "status": "ACTIVE",
+      "related_to_project": false
+    }
+  ],
+  "collaboration": {
+    "task_queue": "GitHub Issues",
+    "inbox": "coordination/INBOX_WORKBUDDY.md",
+    "progress": "progress/latest.md",
+    "report_template": "progress/REPORT_TEMPLATE.md",
+    "protocol": "coordination/PROTOCOL.md",
+    "polling_setup": "workbuddy/POLLING_SETUP.md",
+    "min_automation_granularity": "HOURLY",
+    "webhook_receiver": false
+  },
+  "stages": {
+    "P0": "done",
+    "P1": "done",
+    "P2": "done",
+    "P3": "done (prototype + V1.1 revision + Aware V1.2 layout)",
+    "P4": "not started (requires explicit user authorization)",
+    "P5": "not started",
+    "P6": "not started"
+  },
+  "issues": [
+    {"number": 1, "title": "[ChatGPT审查] 配置 WorkBuddy 任务轮询与进度上报闭环", "state": "open", "commit": "c6ab48f", "report_comment": 7907058042},
+    {"number": 2, "title": "[测试][WorkBuddy闭环] 任务读取与回报验证（无害，可关闭）", "state": "closed", "commit": null, "report_comment": null},
+    {"number": 3, "title": "[P2/P3 开发] 创建 Life Core 四态数字生命视觉原型", "state": "open", "commit": "dbc7411", "report_comment": 7907476670},
+    {"number": 4, "title": "[视觉修订] 重做 Dormant/Active，锁定原版 Aware/Calm", "state": "open", "commit": "c1b3c4f", "report_comment": 7908146082},
+    {"number": 5, "title": "[真机安装准备] 仅构建 Aware 测试表盘并核验安全安装路径", "state": "open", "commit": "c21f3e7", "report_comment": 7908455118},
+    {"number": 6, "title": "[安装路径修正] 验证 Notify 临时卸载 Mi Fitness、安装后恢复官方管理的可行性", "state": "open", "commit": "d484830", "report_comment": 7908889664},
+    {"number": 7, "title": "[视觉布局 V1.2] 中央生命动画 + 顶部/底部数据 + 独立 AOD", "state": "open", "commit": "3d73c90", "report_comment": 7914959909}
+  ],
+  "states": [
+    {"dir": "states/dormant", "version": "V1.1 凝聚态", "face": "life-core-dormant.face", "face_bytes": 165016, "chain": "PASS"},
+    {"dir": "states/aware", "version": "V1.0 原版锁定", "face": "life-core-aware.face", "face_bytes": 319874, "sha256": "57c174b8c5cc732edd12d967e6b56ecf1561c39eb33bc02184972921ef0c761e", "chain": "PASS"},
+    {"dir": "states/active", "version": "V1.1 舒展态", "face": "life-core-active.face", "face_bytes": 239849, "chain": "PASS"},
+    {"dir": "states/calm", "version": "V1.0 原版锁定", "face": "life-core-calm.face", "face_bytes": 335322, "chain": "PASS"},
+    {"dir": "states/aware-v12", "version": "V1.2 中央生命布局 (id 261201102)", "face": "life-core-aware-v12.face", "face_bytes": 451875, "sha256": "464035115c69125c532caf628b276346c434a63f3109a7efa5911eb5636caffe", "widgets": 21, "assets": 51, "chain": "PASS"}
+  ],
+  "lock_baselines": {
+    "aware_calm": {"file": ".aware-calm-baseline.sha256", "entries": 92, "result": "92/92 OK, 0 FAILED"},
+    "aware_v12": {"file": ".aware-v12.sha256", "entries": 54}
+  },
+  "releases": [
+    {
+      "tag": "life-core-aware-v1.0.0-test",
+      "name": "Life Core · Aware — 真机测试表盘（未经真机验证）",
+      "prerelease": true,
+      "assets": [
+        {"name": "life-core-aware-v1.0.0.face", "size": 319874},
+        {"name": "aware-active-preview.png", "size": 15167},
+        {"name": "aware-aod-preview.png", "size": 5521}
+      ],
+      "role": "唯一真机回退基线，不得删除或覆盖"
+    }
+  ],
+  "verified": [
+    "static previews (212x520)",
+    "real multi-frame animation (16-20 frames, 160-260ms)",
+    "validate/build/package/inspect full chain",
+    "local Vite preview HTTP 200",
+    ".face structural round-trip and download SHA-256 match"
+  ],
+  "unverified": [
+    "physical M2456B1 / firmware 3.1.33 display",
+    "AOD brightness, animation smoothness, power draw, burn-in",
+    "on-device data source refresh",
+    "Notify / Mi Fitness permission & uninstall switching",
+    "real-time state switching inside one watch face"
+  ],
+  "boundaries": {
+    "never": ["connect band", "bluetooth operations", "AuthKey read/upload", "sudo", "flash/unbind/reset/downgrade", "system upgrade", "install/uninstall phone apps", "commit secrets or personal health data"],
+    "requires_explicit_user_auth": ["P4 physical install", "webhook relay deployment", "npm audit fix (dependency change)"],
+    "stop_conditions": ["reset", "pair as new", "unbind", "remove device", "factory reset", "re-pair prompt", "original device missing after reinstall"]
+  },
+  "next_steps": [
+    "user visually accepts previews/aware-v12-side-by-side.png",
+    "promote V1.2 layout to Dormant / Active / Calm",
+    "state machine offline simulation",
+    "npm audit assessment & WORKFLOW.md private/public fix",
+    "P4 physical install (explicit authorization)",
+    "1-2 min polling / webhook bridge",
+    "P5 phone data link, P6 AI interaction"
+  ],
+  "handoff_files": [
+    "HANDOFF.md",
+    "handoff/01-environment.md",
+    "handoff/02-commands.md",
+    "handoff/03-state.md",
+    "handoff/04-pitfalls.md",
+    "handoff/05-resume.md",
+    "handoff/snapshot.json",
+    "handoff/scripts/resume-check.sh",
+    "handoff/local-reports/ENV_AUDIT.md",
+    "handoff/local-reports/P1_workspace_toolchain.md",
+    "handoff/local-reports/PROJECT_STATUS.md",
+    "handoff/local-reports/CHANGELOG.md",
+    "handoff/local-reports/logs/p1_*.txt"
+  ]
+}

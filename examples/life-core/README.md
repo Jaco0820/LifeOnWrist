@@ -124,3 +124,7 @@ Aware/Calm 未改动的三重证据：源文件哈希 92/92 一致、预览 PNG 
 - 证据与回退说明：[`aware-v12-evidence.md`](aware-v12-evidence.md)；源文件哈希：`.aware-v12.sha256`；完整验证输出：`verification-v12.log`
 - 验证：validate/build/package/inspect 全 PASS，产物 451,875 B（SHA-256 `464035115c69…6caffe`）
 - V1.0 回退包仍为 GitHub Release `life-core-aware-v1.0.0-test`；本轮未连接/安装任何真实设备，等待视觉验收。
+
+## 项目封存与恢复（2026-12-21）
+
+本目录所有产物已随项目封存入库。恢复开发请先读根目录 [`HANDOFF.md`](../../HANDOFF.md)，完整信息包在 [`handoff/`](../../handoff/)（环境、命令速查、状态与证据链、已知坑与红线、恢复清单、`snapshot.json`、只读自检脚本）。本目录 `scripts/` 是 5 个生成/渲染脚本的**权威副本**，运行前需复制到 `~/LifeOnWrist/band10-toolkit/scripts/`（见 `handoff/02-commands.md` §2）。原版 Aware/Calm 锁定基线（`.aware-calm-baseline.sha256`）与 V1.0 Release 回退包不得覆盖或删除。

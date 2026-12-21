@@ -1,0 +1,57 @@
+===== STEP: generate:assets =====
+
+> band10-toolkit@0.1.0 generate:assets
+> tsx scripts/generate-example-assets.ts
+
+Generated example assets in /Users/leibao/LifeOnWrist/band10-toolkit/examples/minimal-amoled/assets
+[generate:assets] exit=0 elapsed=4s
+===== STEP: validate =====
+
+> band10-toolkit@0.1.0 validate
+> tsx cli/index.ts validate examples/minimal-amoled
+
+▲ WARNING PROGRESS_EXPERIMENTAL (layout.json#/normal/widgets/12)
+  Progress widget "steps-progress" uses a reverse-engineered property block
+  Hint: Test this widget on expendable hardware before publishing.
+▲ WARNING LEGIBILITY_LOW_CONTRAST (layout.json#/aod/widgets/2)
+  Digits of "aod-month" have 2.9:1 contrast against the background
+  Hint: Aim for at least 3:1 so numbers stay readable outdoors.
+▲ WARNING LEGIBILITY_LOW_CONTRAST (layout.json#/aod/widgets/4)
+  Digits of "aod-day" have 2.9:1 contrast against the background
+  Hint: Aim for at least 3:1 so numbers stay readable outdoors.
+21 widgets · 41 assets · 227 KiB raw estimate
+[validate] exit=0 elapsed=5s
+===== STEP: build:example =====
+
+> band10-toolkit@0.1.0 build:example
+> tsx cli/index.ts build examples/minimal-amoled
+
+▲ WARNING PROGRESS_EXPERIMENTAL (layout.json#/normal/widgets/12)
+  Progress widget "steps-progress" uses a reverse-engineered property block
+  Hint: Test this widget on expendable hardware before publishing.
+▲ WARNING LEGIBILITY_LOW_CONTRAST (layout.json#/aod/widgets/2)
+  Digits of "aod-month" have 2.9:1 contrast against the background
+  Hint: Aim for at least 3:1 so numbers stay readable outdoors.
+▲ WARNING LEGIBILITY_LOW_CONTRAST (layout.json#/aod/widgets/4)
+  Digits of "aod-day" have 2.9:1 contrast against the background
+  Hint: Aim for at least 3:1 so numbers stay readable outdoors.
+✓ Build complete
+  Preview: /Users/leibao/LifeOnWrist/band10-toolkit/examples/minimal-amoled/build/preview.png
+  FPRJ:    /Users/leibao/LifeOnWrist/band10-toolkit/examples/minimal-amoled/build/fprj/carbon-signal.fprj
+  GMF:     /Users/leibao/LifeOnWrist/band10-toolkit/examples/minimal-amoled/build/gmf/wfDef.json
+[build:example] exit=0 elapsed=8s
+===== STEP: package =====
+
+> band10-toolkit@0.1.0 package
+> tsx cli/index.ts package examples/minimal-amoled
+
+✖ [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":214,"threshold":50,"scope":"turn","targets":["/Users/leibao/LifeOnWrist/band10-toolkit/examples/minimal-amoled/build"],"targetCount":1}
+[package] exit=1 elapsed=2s
+===== STEP: inspect =====
+
+> band10-toolkit@0.1.0 inspect
+> tsx cli/index.ts inspect examples/minimal-amoled/dist/carbon-signal.face
+
+✖ ENOENT: no such file or directory, open '/Users/leibao/LifeOnWrist/band10-toolkit/examples/minimal-amoled/dist/carbon-signal.face'
+[inspect] exit=1 elapsed=2s
+===== ALL DONE =====

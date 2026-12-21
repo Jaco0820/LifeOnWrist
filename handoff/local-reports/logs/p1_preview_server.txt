@@ -1,0 +1,5 @@
+
+> band10-toolkit@0.1.0 preview
+> tsx cli/index.ts preview examples/minimal-amoled
+
+✖ [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":214,"threshold":50,"scope":"turn","targets":["/Users/leibao/LifeOnWrist/band10-toolkit/examples/minimal-amoled/build"],"targetCount":1}
