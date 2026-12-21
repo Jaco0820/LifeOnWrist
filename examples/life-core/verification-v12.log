@@ -1,0 +1,71 @@
+# Life Core Aware V1.2 verification log (Issue #7)
+Date: 2026-12-21 22:12:18 +0800
+Node: v22.23.4  sharp: 0.34.5
+toolkit: 015545f  repo HEAD: 738ebdb3b12d3f27d9d11b16b157849ee9c6fbf9
+
+## 1. generate
+Generating Life Core V1.2 Aware (centered) into /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware-v12
+Done. Only aware-v12 was written; original aware/calm untouched.
+GEN_EXIT=0
+
+## 2. render
+Rendered aware-v12: active, aod, side-by-side, safe-margin (active/aod/combined)
+RENDER_EXIT=0
+
+## 3. validate
+✓ No validation issues
+21 widgets · 51 assets · 716 KiB raw estimate
+VALIDATE_EXIT=0
+
+## 4. build
+✓ No validation issues
+✓ Build complete
+  Preview: /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware-v12/build/preview.png
+  FPRJ:    /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware-v12/build/fprj/life-core-aware-v12.fprj
+  GMF:     /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware-v12/build/gmf/wfDef.json
+BUILD_EXIT=0
+
+## 5. package
+✓ No validation issues
+✓ Packaged with native (441.3 KiB)
+  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware-v12/dist/life-core-aware-v12.face
+  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware-v12/dist/life-core-aware-v12.bin
+  Native o66 packing is structurally round-tripped but still requires physical Band 10 verification.
+PACKAGE_EXIT=0
+
+## 6. inspect
+Life Core · Aware V1.2 · ID 261201102
+Magic 5aa53412 · 441.3 KiB · 2 face record(s) · legacy layout
+Face 0: 15 elements, 34 definitions
+  [0] image @ 36,372
+  [1] image @ 5,386
+  [2] number @ 24,384 ← calories (0823)
+  [3] image @ 74,386
+  [4] number @ 93,384 ← steps (0821)
+  [5] image @ 158,386
+  [6] number @ 177,384 ← heartRate (0822)
+  [7] animation @ 10,174
+  [8] number @ 67,140 ← day (1812)
+  [9] image-list @ 102,138 ← weekday (2012)
+  [10] image @ 69,40
+  [11] number @ 99,36 ← battery (0841)
+  [12] number @ 42,74 ← hour (0811)
+  [13] image @ 104,74
+  [14] number @ 120,74 ← minute (1011)
+Face 1: 6 elements, 15 definitions
+  [0] number @ 77,150 ← hour (0811)
+  [1] number @ 77,214 ← minute (1011)
+  [2] number @ 67,300 ← day (1812)
+  [3] image-list @ 102,298 ← weekday (2012)
+  [4] image @ 69,40
+  [5] number @ 99,36 ← battery (0841)
+INSPECT_EXIT=0
+
+## 7. artifacts
+464035115c69125c532caf628b276346c434a63f3109a7efa5911eb5636caffe  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware-v12/dist/life-core-aware-v12.face
+464035115c69125c532caf628b276346c434a63f3109a7efa5911eb5636caffe  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware-v12/dist/life-core-aware-v12.bin
+/Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware-v12/dist/life-core-aware-v12.face 451875 bytes
+/Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware-v12/dist/life-core-aware-v12.bin 451875 bytes
+
+## 8. baseline lock check (Aware V1.0 / Calm)
+baseline OK=92 FAILED=0

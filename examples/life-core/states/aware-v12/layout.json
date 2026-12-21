@@ -1,0 +1,421 @@
+{
+  "$schema": "../../schemas/layout.schema.json",
+  "formatVersion": 1,
+  "canvas": {
+    "width": 212,
+    "height": 520,
+    "clip": "pill"
+  },
+  "assets": {
+    "digitSets": {
+      "clock": {
+        "digits": [
+          "assets/digits/0.svg",
+          "assets/digits/1.svg",
+          "assets/digits/2.svg",
+          "assets/digits/3.svg",
+          "assets/digits/4.svg",
+          "assets/digits/5.svg",
+          "assets/digits/6.svg",
+          "assets/digits/7.svg",
+          "assets/digits/8.svg",
+          "assets/digits/9.svg"
+        ],
+        "minus": "assets/digits/minus.svg"
+      },
+      "small": {
+        "digits": [
+          "assets/digits/s-0.svg",
+          "assets/digits/s-1.svg",
+          "assets/digits/s-2.svg",
+          "assets/digits/s-3.svg",
+          "assets/digits/s-4.svg",
+          "assets/digits/s-5.svg",
+          "assets/digits/s-6.svg",
+          "assets/digits/s-7.svg",
+          "assets/digits/s-8.svg",
+          "assets/digits/s-9.svg"
+        ],
+        "minus": "assets/digits/s-minus.svg"
+      },
+      "aod": {
+        "digits": [
+          "assets/digits/0.svg",
+          "assets/digits/1.svg",
+          "assets/digits/2.svg",
+          "assets/digits/3.svg",
+          "assets/digits/4.svg",
+          "assets/digits/5.svg",
+          "assets/digits/6.svg",
+          "assets/digits/7.svg",
+          "assets/digits/8.svg",
+          "assets/digits/9.svg"
+        ],
+        "minus": "assets/digits/minus.svg"
+      }
+    }
+  },
+  "normal": {
+    "background": "#000000",
+    "widgets": [
+      {
+        "id": "battery-icon",
+        "label": "Battery",
+        "type": "image",
+        "asset": "assets/decor/battery.svg",
+        "x": 69,
+        "y": 40,
+        "z": 6,
+        "locked": true
+      },
+      {
+        "id": "battery-value",
+        "label": "Battery %",
+        "type": "number",
+        "source": "battery",
+        "digitSet": "small",
+        "digits": 3,
+        "align": "left",
+        "spacing": 1,
+        "leadingZero": false,
+        "x": 99,
+        "y": 36,
+        "z": 6
+      },
+      {
+        "id": "hours",
+        "label": "Hours",
+        "type": "number",
+        "source": "hour",
+        "digitSet": "clock",
+        "digits": 2,
+        "align": "left",
+        "spacing": 2,
+        "leadingZero": true,
+        "x": 42,
+        "y": 74,
+        "z": 6
+      },
+      {
+        "id": "colon",
+        "label": "Separator",
+        "type": "image",
+        "asset": "assets/decor/colon.svg",
+        "x": 104,
+        "y": 74,
+        "z": 6,
+        "locked": true
+      },
+      {
+        "id": "minutes",
+        "label": "Minutes",
+        "type": "number",
+        "source": "minute",
+        "digitSet": "clock",
+        "digits": 2,
+        "align": "left",
+        "spacing": 2,
+        "leadingZero": true,
+        "x": 120,
+        "y": 74,
+        "z": 6
+      },
+      {
+        "id": "day",
+        "label": "Date",
+        "type": "number",
+        "source": "day",
+        "digitSet": "small",
+        "digits": 2,
+        "align": "left",
+        "spacing": 1,
+        "leadingZero": true,
+        "x": 67,
+        "y": 140,
+        "z": 5
+      },
+      {
+        "id": "weekday",
+        "label": "Weekday",
+        "type": "image-list",
+        "source": "weekday",
+        "items": [
+          {
+            "value": 0,
+            "label": "SUN",
+            "asset": "assets/decor/weekday-0.svg"
+          },
+          {
+            "value": 1,
+            "label": "MON",
+            "asset": "assets/decor/weekday-1.svg"
+          },
+          {
+            "value": 2,
+            "label": "TUE",
+            "asset": "assets/decor/weekday-2.svg"
+          },
+          {
+            "value": 3,
+            "label": "WED",
+            "asset": "assets/decor/weekday-3.svg"
+          },
+          {
+            "value": 4,
+            "label": "THU",
+            "asset": "assets/decor/weekday-4.svg"
+          },
+          {
+            "value": 5,
+            "label": "FRI",
+            "asset": "assets/decor/weekday-5.svg"
+          },
+          {
+            "value": 6,
+            "label": "SAT",
+            "asset": "assets/decor/weekday-6.svg"
+          }
+        ],
+        "fallback": "exact",
+        "x": 102,
+        "y": 138,
+        "z": 5
+      },
+      {
+        "id": "core",
+        "label": "Enlarged life core",
+        "type": "animation",
+        "frames": [
+          "assets/core/frame-00.png",
+          "assets/core/frame-01.png",
+          "assets/core/frame-02.png",
+          "assets/core/frame-03.png",
+          "assets/core/frame-04.png",
+          "assets/core/frame-05.png",
+          "assets/core/frame-06.png",
+          "assets/core/frame-07.png",
+          "assets/core/frame-08.png",
+          "assets/core/frame-09.png",
+          "assets/core/frame-10.png",
+          "assets/core/frame-11.png",
+          "assets/core/frame-12.png",
+          "assets/core/frame-13.png",
+          "assets/core/frame-14.png",
+          "assets/core/frame-15.png"
+        ],
+        "intervalMs": 200,
+        "repeat": 0,
+        "x": 10,
+        "y": 174,
+        "z": 4
+      },
+      {
+        "id": "divider",
+        "label": "Divider",
+        "type": "image",
+        "asset": "assets/decor/divider.svg",
+        "x": 36,
+        "y": 372,
+        "z": 2,
+        "locked": true
+      },
+      {
+        "id": "cal-icon",
+        "label": "Calories icon",
+        "type": "image",
+        "asset": "assets/decor/cal-icon.svg",
+        "x": 5,
+        "y": 386,
+        "z": 3,
+        "locked": true
+      },
+      {
+        "id": "cal-value",
+        "label": "Calories",
+        "type": "number",
+        "source": "calories",
+        "digitSet": "small",
+        "digits": 3,
+        "align": "left",
+        "spacing": 1,
+        "leadingZero": false,
+        "x": 24,
+        "y": 384,
+        "z": 3
+      },
+      {
+        "id": "steps-icon",
+        "label": "Steps icon",
+        "type": "image",
+        "asset": "assets/decor/steps-icon.svg",
+        "x": 74,
+        "y": 386,
+        "z": 3,
+        "locked": true
+      },
+      {
+        "id": "steps-value",
+        "label": "Steps",
+        "type": "number",
+        "source": "steps",
+        "digitSet": "small",
+        "digits": 4,
+        "align": "left",
+        "spacing": 1,
+        "leadingZero": false,
+        "x": 93,
+        "y": 384,
+        "z": 3
+      },
+      {
+        "id": "hr-icon",
+        "label": "Heart rate icon",
+        "type": "image",
+        "asset": "assets/decor/hr-icon.svg",
+        "x": 158,
+        "y": 386,
+        "z": 3,
+        "locked": true
+      },
+      {
+        "id": "hr-value",
+        "label": "Heart rate",
+        "type": "number",
+        "source": "heartRate",
+        "digitSet": "small",
+        "digits": 2,
+        "align": "left",
+        "spacing": 1,
+        "leadingZero": false,
+        "x": 177,
+        "y": 384,
+        "z": 3
+      }
+    ]
+  },
+  "aod": {
+    "enabled": true,
+    "background": "#000000",
+    "widgets": [
+      {
+        "id": "aod-battery-icon",
+        "label": "Battery",
+        "type": "image",
+        "asset": "assets/decor/battery.svg",
+        "x": 69,
+        "y": 40,
+        "z": 6,
+        "locked": true,
+        "opacity": 0.5
+      },
+      {
+        "id": "aod-battery-value",
+        "label": "Battery %",
+        "type": "number",
+        "source": "battery",
+        "digitSet": "small",
+        "digits": 3,
+        "align": "left",
+        "spacing": 1,
+        "leadingZero": false,
+        "x": 99,
+        "y": 36,
+        "z": 6,
+        "opacity": 0.5
+      },
+      {
+        "id": "aod-hours",
+        "label": "AOD hours",
+        "type": "number",
+        "source": "hour",
+        "digitSet": "aod",
+        "digits": 2,
+        "align": "left",
+        "spacing": 2,
+        "leadingZero": true,
+        "x": 77,
+        "y": 150,
+        "z": 1,
+        "opacity": 0.55
+      },
+      {
+        "id": "aod-minutes",
+        "label": "AOD minutes",
+        "type": "number",
+        "source": "minute",
+        "digitSet": "aod",
+        "digits": 2,
+        "align": "left",
+        "spacing": 2,
+        "leadingZero": true,
+        "x": 77,
+        "y": 214,
+        "z": 1,
+        "opacity": 0.55
+      },
+      {
+        "id": "aod-day",
+        "label": "AOD date",
+        "type": "number",
+        "source": "day",
+        "digitSet": "small",
+        "digits": 2,
+        "align": "left",
+        "spacing": 1,
+        "leadingZero": true,
+        "x": 67,
+        "y": 300,
+        "z": 2,
+        "opacity": 0.5
+      },
+      {
+        "id": "aod-weekday",
+        "label": "AOD weekday",
+        "type": "image-list",
+        "source": "weekday",
+        "items": [
+          {
+            "value": 0,
+            "label": "SUN",
+            "asset": "assets/decor/weekday-0.svg"
+          },
+          {
+            "value": 1,
+            "label": "MON",
+            "asset": "assets/decor/weekday-1.svg"
+          },
+          {
+            "value": 2,
+            "label": "TUE",
+            "asset": "assets/decor/weekday-2.svg"
+          },
+          {
+            "value": 3,
+            "label": "WED",
+            "asset": "assets/decor/weekday-3.svg"
+          },
+          {
+            "value": 4,
+            "label": "THU",
+            "asset": "assets/decor/weekday-4.svg"
+          },
+          {
+            "value": 5,
+            "label": "FRI",
+            "asset": "assets/decor/weekday-5.svg"
+          },
+          {
+            "value": 6,
+            "label": "SAT",
+            "asset": "assets/decor/weekday-6.svg"
+          }
+        ],
+        "fallback": "exact",
+        "x": 102,
+        "y": 298,
+        "z": 2,
+        "opacity": 0.5
+      }
+    ]
+  }
+}

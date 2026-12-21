@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/manifest.schema.json",
+  "formatVersion": 1,
+  "id": "261201102",
+  "name": "Life Core · Aware V1.2",
+  "author": "Life on Wrist",
+  "version": "1.2.0",
+  "description": "Aware state, V1.2 centered-life layout (top battery/time/date, enlarged core, bottom calories/steps/heart rate; static AOD) for Xiaomi Smart Band 10 (212x520).",
+  "license": "MIT",
+  "device": "xiaomi-smart-band-10",
+  "preview": "generated",
+  "output": "life-core-aware-v12",
+  "compiler": {
+    "target": "native",
+    "imageCompression": true
+  }
+}

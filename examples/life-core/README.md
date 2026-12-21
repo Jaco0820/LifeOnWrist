@@ -112,3 +112,15 @@ Aware/Calm 未改动的三重证据：源文件哈希 92/92 一致、预览 PNG 
 - 完整验证日志：[`verification-aware-install-prep.log`](verification-aware-install-prep.log)
 - 测试表盘 Release：https://github.com/Jaco0820/LifeOnWrist/releases/tag/life-core-aware-v1.0.0-test
 - 仍然只是**安装准备**，没有连接或安装到任何真实设备；等待用户明确确认后再进入真机阶段。
+
+## Aware V1.2 中央生命新布局（Issue #7）
+
+按用户实拍参考图重构信息布局，**仅先完成 Aware 一态**作为第一阶段预览；原版 Aware V1.0 / Calm 未改动（基线 92/92 通过）。
+
+- 新状态目录：`states/aware-v12/`（version `1.2.0`，id `261201102`，产物 `life-core-aware-v12.face`）
+- 亮屏：顶部电量/时间/日期星期，中央放大生命体（192×192，16 帧），底部卡路里/步数/心率（真实数据源绑定）
+- AOD：静态黑底，顶部电量 + 两行大号时间 + 日期星期，无动画/健康数据
+- 预览：`previews/aware-v12-active.png`、`aware-v12-aod.png`、`aware-v12-side-by-side.png`、`aware-v12-safe-margin*.png`
+- 证据与回退说明：[`aware-v12-evidence.md`](aware-v12-evidence.md)；源文件哈希：`.aware-v12.sha256`；完整验证输出：`verification-v12.log`
+- 验证：validate/build/package/inspect 全 PASS，产物 451,875 B（SHA-256 `464035115c69…6caffe`）
+- V1.0 回退包仍为 GitHub Release `life-core-aware-v1.0.0-test`；本轮未连接/安装任何真实设备，等待视觉验收。
