@@ -1,44 +1,43 @@
 # WorkBuddy 进度报告
 
-> 更新：2026-12-21 18:05（GMT+8）｜对应 Issue #5（Aware 真机安装准备）
+> 更新：2026-12-21 18:25（GMT+8）｜对应 Issue #6（安装路径修正：Notify 临时卸载 Mi Fitness 与恢复官方管理）
 > 每 10 分钟或每个有意义阶段更新一次。所有结论必须附证据；没有变化时不要制造空提交。
 
 ## 本轮目标
-只做安装准备：在 main 源码与 Band 10 Toolkit 现状下，仅对 `examples/life-core/states/aware` 执行 validate/build/package/inspect，提供安全交付路径，复核 Notify for Xiaomi 是否可在保留 Mi Fitness 配对的前提下安装本地表盘，并给出回退方式。**不连接、不安装、不操作真实手环。**
+仅研究与文档修订：复核 Notify 官方 Mi Band 10 兼容性矩阵、官方卸载/重连说明与 Gadgetbridge 官方要求；把 Issue #5 的“共存/权限交接”路径修正为官方“临时卸载 App、绝不解绑手环”路径；给出最小风险流程、数据风险、恢复条件与失败停止条件。**不连接手环、不修改手机设置、不安装/卸载 App、不获取 AuthKey、不操作蓝牙或真实设备。**
 
 ## 已完成
-- 同步远端 main（HEAD `c1b3c4f1acca91dc72270bcbee5acd91b27953b9`），读取 INBOX（空）与 GitHub 未关闭 Issues，发现新任务 Issue #5，无冲突。
-- 核对工具链：Band 10 Toolkit v0.1.0 @ `015545f7cacfe8904812da438b950933e3937b9a`，Node v22.23.4 / npm 10.9.9。
-- Aware 源文件基线校验 92/92 OK、0 FAILED（`.aware-calm-baseline.sha256`），未修改 Aware 源。
-- 完整执行 Aware 的 validate / build / package / inspect，全部 PASS；日志 `examples/life-core/verification-aware-install-prep.log`。
-- 产物：`life-core-aware.face` 与 `.bin` 各 319874 bytes，SHA-256 均为 `57c174b8c5cc732edd12d967e6b56ecf1561c39eb33bc02184972921ef0c761e`；Magic `5aa53412`，2 个 face record。
-- 创建公开预发布 Release asset：`life-core-aware-v1.0.0-test`，上传 `.face` + active/AOD 预览；从 Release 下载 `.face` 后大小与 SHA-256 与本地一致。
-- 新增 `examples/life-core/aware-install-prep.md`，记录交付路径、Notify 安装路径复核、停止条件、回退方式与剩余风险；README 增加入口。
-- 按工具链 `docs/installation.md` 与外部资料复核：Notify 可复用 Mi Fitness 配对，但同一时间只能有一个 App 持有蓝牙；初始化必须选“保留 Mi Fitness / 官方 App 已安装”路线，同一小米账号取 AuthKey；出现 reset / pair as new / unbind / factory reset 提示必须停止。
+- 前置检查同步远端（HEAD `c21f3e74bcd11b6247fa75ed9f69b52544919158`），读取 INBOX（空），发现新 Issue #6，无冲突。
+- 查证官方来源：
+  - Notify 兼容性矩阵：Mi Band 10 → Notify for Xiaomi，Official app = **Must Uninstall**（https://mibandnotify.com/xiaomi-mi-band/）。
+  - Notify 连接冲突指南：一个 App 同时连接；官方 App 后台重连；**“Never un-pair your watch from the official app!”** → 卸载官方 App → 在 Notify 重连 → **“You can reinstall later; you will not need to re-pair the watch.”**（https://mibandnotify.com/help/help_xiaomi_fw_encrypt_limitation.php）。
+  - Notify 官方 FAQ / 支持中心：DO NOT un-pair；uninstall official app；选择 “Without official app”；新设备需要 AuthKey；同步后手环会清空已同步历史，第二个 App 无法再下载（https://forum.mibandnotify.com/discussion/20108/official-mi-fit-zepp-xiaomi-wearable-app-is-required ；https://www.mibandnotify.com/support）。
+  - Gadgetbridge 官方配对页与 Huami/Xiaomi 服务端配对页：建议从手机蓝牙取消配对并卸载厂商 App；Mi Band 10 需要首次官方配对与 AuthKey；厂商 App 内解绑会使 AuthKey 失效，硬重置也会失效（https://www.gadgetbridge.org/basics/pairing/ ；https://gadgetbridge.org/basics/pairing/huami-xiaomi-server/）。
+- 修订 `examples/life-core/aware-install-prep.md`：明确更正 Issue #5 的共存建议；区分“官方可证实事实”与“未验证推断”；新增最小风险一次性流程、卸载/数据风险、恢复条件、失败停止条件、Gadgetbridge 评估。
+- 更新 `examples/life-core/README.md` 的 Issue #5 入口说明。
 
 ## 验证结果
-- 状态：通过（本地构建与交付链路）；真机兼容性未验证。
-- 命令：`npx tsx cli/index.ts validate|build|package|inspect <aware project>`；`shasum -a 256`；Release 下载回读校验。
-- 证据：validate 无问题（12 widgets / 43 assets）；build 无问题；package native 312.4 KiB；inspect 退出码 0；下载回读 `319874 bytes` 且 SHA-256 一致。
-- 边界：native 打包结构正确但工具链明确要求真机验证；未做真机安装、蓝牙、AuthKey、sudo、刷机、解绑或重置。
+- 状态：通过（研究/文档修订）；设备侧未执行。
+- 证据：官方页面原文引用与链接已写入 `aware-install-prep.md`；关键词 “Must Uninstall”“Never un-pair”“You can reinstall later; you will not need to re-pair the watch” 均来自官方页面。
+- 边界：Issue #6 指定的设备操作全部未执行；未连接手环、未改手机设置、未安装/卸载 App、未获取 AuthKey、未碰蓝牙。
 
 ## 本轮提交
 - Commit：以本次 `progress/latest.md` 推送生成的 SHA 为准（Issue comment 中给出最终值）。
-- 变更文件：`examples/life-core/verification-aware-install-prep.log`、`examples/life-core/aware-install-prep.md`、`examples/life-core/README.md`、`progress/latest.md`。
+- 变更文件：`examples/life-core/aware-install-prep.md`、`examples/life-core/README.md`、`progress/latest.md`。
 
 ## 遗留问题与风险
-- 未在真实 Xiaomi Smart Band 10 NFC（M2456B1，固件 3.1.33）上安装或显示；AOD 息屏亮度、动画、耗电未实测。
-- 未验证 Notify 当前版本在本机固件 3.1.33 上的实际行为；Notify 为闭源应用，行为可能变化。
-- 仅准备 Aware，未安装 Dormant / Active / Calm。
+- “重装 Mi Fitness 无需重新配对”是 Notify 官方声明，未在 M2456B1 / 固件 3.1.33 / 当前 Notify 版本实测；不能宣称无风险。
+- 卸载 Mi Fitness 会移除本地 App 数据；同步后手环清空已同步历史， Notify 无法再下载同一批数据；官方云历史保留。
+- Gadgetbridge 路线涉及厂商 App 卸载、系统蓝牙取消配对、AuthKey，超出授权，仅记录官方文档要求。
 - 仓库 visibility 为 public，但 `WORKFLOW.md` 记为 private（不一致，待审查）。
-- GitHub 连接器只读；写回依赖本地 PAT（`/Users/leibao/github_pat.txt`，权限 600，未入库、未外泄）。
+- GitHub 连接器只读；写回依赖本地 PAT（未入库、未外泄）。
 
 ## 需要 ChatGPT 审查
-- 是否接受 Release asset 作为用户获取 `.face` 的方式，并确认交付说明中的停止条件。
-- 是否维持“暂停等待用户在手机端确认后才进行真机安装”的边界。
+- 是否接受以“官方临时卸载路径”取代 Issue #5 的“权限交接共存路径”。
+- 是否确认在用户手机端执行前仍需单独授权（当前保持暂停，不执行设备操作）。
 
 ## 下一步
-- 暂停，等待用户确认是否进入真机安装；在此之前不连接手环、不操作蓝牙。
+- 暂停，等待用户/ChatGPT 确认；在此之前不连接手环、不操作蓝牙、不安装/卸载 App。
 
 ## 安全边界确认
 - 未提交密钥、AuthKey、密码、验证码或个人隐私：是

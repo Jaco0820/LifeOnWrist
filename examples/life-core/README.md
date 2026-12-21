@@ -108,7 +108,7 @@ Aware/Calm 未改动的三重证据：源文件哈希 92/92 一致、预览 PNG 
 
 ## Aware 真机安装准备（Issue #5）
 
-- 说明与交付路径：[`aware-install-prep.md`](aware-install-prep.md)
+- 说明与交付路径：[`aware-install-prep.md`](aware-install-prep.md)（Issue #6 已按 Notify 官方指引修正安装路径：Mi Band 10 需临时卸载 Mi Fitness，绝不解绑）
 - 完整验证日志：[`verification-aware-install-prep.log`](verification-aware-install-prep.log)
 - 测试表盘 Release：https://github.com/Jaco0820/LifeOnWrist/releases/tag/life-core-aware-v1.0.0-test
 - 仍然只是**安装准备**，没有连接或安装到任何真实设备；等待用户明确确认后再进入真机阶段。
