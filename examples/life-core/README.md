@@ -105,3 +105,10 @@ Aware/Calm 未改动的三重证据：源文件哈希 92/92 一致、预览 PNG 
 ## 提交与证据
 
 见本 Issue #3 留言中的 commit SHA、预览图路径与 `verification.log` 内容。完成本地原型后**暂停**，不进入真实手环安装阶段。
+
+## Aware 真机安装准备（Issue #5）
+
+- 说明与交付路径：[`aware-install-prep.md`](aware-install-prep.md)
+- 完整验证日志：[`verification-aware-install-prep.log`](verification-aware-install-prep.log)
+- 测试表盘 Release：https://github.com/Jaco0820/LifeOnWrist/releases/tag/life-core-aware-v1.0.0-test
+- 仍然只是**安装准备**，没有连接或安装到任何真实设备；等待用户明确确认后再进入真机阶段。

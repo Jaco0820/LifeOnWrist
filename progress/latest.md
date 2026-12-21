@@ -1,52 +1,44 @@
 # WorkBuddy 进度报告
 
-> 更新：2026-12-21 17:06（GMT+8）｜对应 Issue #1（任务轮询与进度上报闭环）
-> 所有结论均附证据；无变化时不做空提交。
+> 更新：2026-12-21 18:05（GMT+8）｜对应 Issue #5（Aware 真机安装准备）
+> 每 10 分钟或每个有意义阶段更新一次。所有结论必须附证据；没有变化时不要制造空提交。
 
 ## 本轮目标
-按 Issue #1 配置任务轮询与进度上报机制，完成能力检查，并把实际结果/配置方式/限制/测试证据回报到 Issue #1。
+只做安装准备：在 main 源码与 Band 10 Toolkit 现状下，仅对 `examples/life-core/states/aware` 执行 validate/build/package/inspect，提供安全交付路径，复核 Notify for Xiaomi 是否可在保留 Mi Fitness 配对的前提下安装本地表盘，并给出回退方式。**不连接、不安装、不操作真实手环。**
 
 ## 已完成
-- 重新同步远端：读取 Issue #1 及 PROTOCOL.md、INBOX_WORKBUDDY.md、POLLING_SETUP.md、REPORT_TEMPLATE.md。
-- 能力检查（真实边界，见下）。
-- 落地可安全实施的配置：
-  - 每小时定时检查 automation（ID 7313afa9-ccef-4d7f-a8eb-6a359627634d，ACTIVE，rrule FREQ=HOURLY;INTERVAL=1）。
-  - 每阶段前置检查机制（git fetch + 读 INBOX + 扫描未关闭 Issues），已写入 automation prompt。
-  - 进度上报机制：progress/latest.md + PAT 推送到 main。
-- 前置检查实测：发现新建的 Issue #3，验证"下一轮能发现新任务"的验收点。
-
-## 能力边界（本轮核心回报）
-- **1–2 分钟轮询：不支持**。当前定时调度最小粒度为每小时（HOURLY），无分钟级频率。
-- **webhook 事件触发：不支持**。无常驻 webhook 接收端/服务端，无法作为 GitHub webhook 目标；协议亦要求不得把 PAT 写入仓库或暴露给 webhook。
-- **可安全实施的替代**：每小时定时检查 + 每任务阶段前置检查 + 关键节点主动回报。严格 1–2 分钟响应需后续部署安全 webhook 中继（超出本轮授权范围）。
+- 同步远端 main（HEAD `c1b3c4f1acca91dc72270bcbee5acd91b27953b9`），读取 INBOX（空）与 GitHub 未关闭 Issues，发现新任务 Issue #5，无冲突。
+- 核对工具链：Band 10 Toolkit v0.1.0 @ `015545f7cacfe8904812da438b950933e3937b9a`，Node v22.23.4 / npm 10.9.9。
+- Aware 源文件基线校验 92/92 OK、0 FAILED（`.aware-calm-baseline.sha256`），未修改 Aware 源。
+- 完整执行 Aware 的 validate / build / package / inspect，全部 PASS；日志 `examples/life-core/verification-aware-install-prep.log`。
+- 产物：`life-core-aware.face` 与 `.bin` 各 319874 bytes，SHA-256 均为 `57c174b8c5cc732edd12d967e6b56ecf1561c39eb33bc02184972921ef0c761e`；Magic `5aa53412`，2 个 face record。
+- 创建公开预发布 Release asset：`life-core-aware-v1.0.0-test`，上传 `.face` + active/AOD 预览；从 Release 下载 `.face` 后大小与 SHA-256 与本地一致。
+- 新增 `examples/life-core/aware-install-prep.md`，记录交付路径、Notify 安装路径复核、停止条件、回退方式与剩余风险；README 增加入口。
+- 按工具链 `docs/installation.md` 与外部资料复核：Notify 可复用 Mi Fitness 配对，但同一时间只能有一个 App 持有蓝牙；初始化必须选“保留 Mi Fitness / 官方 App 已安装”路线，同一小米账号取 AuthKey；出现 reset / pair as new / unbind / factory reset 提示必须停止。
 
 ## 验证结果
-- 状态：**通过**（配置已落地并实测）
-- 命令或操作 / 证据：
-  - `git fetch origin`：成功，`a7e1a99..e606d9e main -> origin/main`。
-  - GitHub API 扫描未关闭 Issues（PAT 直连，--noproxy）：成功，返回 2 个（#1 [ChatGPT审查]、#3 [P2/P3 开发]）。
-  - INBOX 读取：成功，当前无待处理短指令。
-  - 定时检查 automation 创建：成功，ID 7313afa9-ccef-4d7f-a8eb-6a359627634d，nextRunAt 已排程。
-  - 闭环写回链路（前一天验证）：测试 Issue #2 创建 HTTP 201、progress push commit d1711d2、Issue #1 留言 comment 7906908313、Issue #2 关闭 HTTP 200。
-- 结果与证据：前置检查成功发现 Issue #3（2026-12-21 09:02 创建），证明轮询机制有效。
+- 状态：通过（本地构建与交付链路）；真机兼容性未验证。
+- 命令：`npx tsx cli/index.ts validate|build|package|inspect <aware project>`；`shasum -a 256`；Release 下载回读校验。
+- 证据：validate 无问题（12 widgets / 43 assets）；build 无问题；package native 312.4 KiB；inspect 退出码 0；下载回读 `319874 bytes` 且 SHA-256 一致。
+- 边界：native 打包结构正确但工具链明确要求真机验证；未做真机安装、蓝牙、AuthKey、sudo、刷机、解绑或重置。
 
 ## 本轮提交
-- Commit：以本次 progress/latest.md 推送生成的 SHA 为准。
-- 变更文件：progress/latest.md。
+- Commit：以本次 `progress/latest.md` 推送生成的 SHA 为准（Issue comment 中给出最终值）。
+- 变更文件：`examples/life-core/verification-aware-install-prep.log`、`examples/life-core/aware-install-prep.md`、`examples/life-core/README.md`、`progress/latest.md`。
 
 ## 遗留问题与风险
-- 仓库 visibility 为 public，但 WORKFLOW.md 记为 private（不一致），待审查。
-- GitHub 连接器对 Jaco0820/LifeOnWrist 只读；写回依赖本地 PAT（/Users/leibao/github_pat.txt，权限 600，未入库、未外泄）。
-- 严格 1–2 分钟轮询与 webhook 在当前能力下不可实现，替代方案为每小时 + 阶段前置检查。
-- Issue #3（P2/P3 开发）为本轮前置检查新发现的任务，不在本次"配置轮询"指令范围内，未擅自动工，待用户确认。
+- 未在真实 Xiaomi Smart Band 10 NFC（M2456B1，固件 3.1.33）上安装或显示；AOD 息屏亮度、动画、耗电未实测。
+- 未验证 Notify 当前版本在本机固件 3.1.33 上的实际行为；Notify 为闭源应用，行为可能变化。
+- 仅准备 Aware，未安装 Dormant / Active / Calm。
+- 仓库 visibility 为 public，但 `WORKFLOW.md` 记为 private（不一致，待审查）。
+- GitHub 连接器只读；写回依赖本地 PAT（`/Users/leibao/github_pat.txt`，权限 600，未入库、未外泄）。
 
 ## 需要 ChatGPT 审查
-- 是否接受"每小时定时检查 + 每阶段前置检查"作为 1–2 分钟轮询的替代。
-- 是否将仓库改回 private，或更新 WORKFLOW.md 的 visibility 描述。
-- 是否启动 Issue #3 的 P2/P3 开发（本轮未动工）。
+- 是否接受 Release asset 作为用户获取 `.face` 的方式，并确认交付说明中的停止条件。
+- 是否维持“暂停等待用户在手机端确认后才进行真机安装”的边界。
 
 ## 下一步
-- 等待用户/ChatGPT 确认是否进入 Issue #3 开发；在此之前保持每小时定时检查与阶段前置检查。
+- 暂停，等待用户确认是否进入真机安装；在此之前不连接手环、不操作蓝牙。
 
 ## 安全边界确认
 - 未提交密钥、AuthKey、密码、验证码或个人隐私：是

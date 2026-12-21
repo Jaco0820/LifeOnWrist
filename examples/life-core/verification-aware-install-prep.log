@@ -1,0 +1,56 @@
+=== Aware install-prep verification ===
+2026-12-21 17:59:39 CST
+source commit: c1b3c4f1acca91dc72270bcbee5acd91b27953b9
+toolkit commit: 015545f7cacfe8904812da438b950933e3937b9a
+toolkit version: 0.1.0
+node: v22.23.4 npm: 10.9.9
+
+=== aware source baseline check ===
+baseline OK=92 FAILED=0
+
+=== validate ===
+✓ No validation issues
+12 widgets · 43 assets · 709 KiB raw estimate
+VALIDATE_EXIT=0
+
+=== build ===
+✓ No validation issues
+✓ Build complete
+  Preview: /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/build/preview.png
+  FPRJ:    /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/build/fprj/life-core-aware.fprj
+  GMF:     /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/build/gmf/wfDef.json
+BUILD_EXIT=0
+
+removing rebuildable gitignored build dir before package
+=== package ===
+✓ No validation issues
+✓ Packaged with native (312.4 KiB)
+  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/dist/life-core-aware.face
+  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/dist/life-core-aware.bin
+  Native o66 packing is structurally round-tripped but still requires physical Band 10 verification.
+PACKAGE_EXIT=0
+
+=== inspect ===
+Life Core · Aware · ID 261201002
+Magic 5aa53412 · 312.4 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+  [0] image @ 46,126
+  [1] image @ 36,152
+  [2] image @ 34,466
+  [3] number @ 66,468 ← battery (0841)
+  [4] animation @ 20,172
+  [5] number @ 42,54 ← hour (0811)
+  [6] image @ 104,54
+  [7] number @ 120,54 ← minute (1011)
+Face 1: 4 elements, 9 definitions
+  [0] number @ 42,214 ← hour (0811)
+  [1] image @ 104,214
+  [2] number @ 120,214 ← minute (1011)
+  [3] image @ 20,300
+INSPECT_EXIT=0
+
+=== artifact ===
+57c174b8c5cc732edd12d967e6b56ecf1561c39eb33bc02184972921ef0c761e  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/dist/life-core-aware.face
+57c174b8c5cc732edd12d967e6b56ecf1561c39eb33bc02184972921ef0c761e  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/dist/life-core-aware.bin
+/Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/dist/life-core-aware.face 319874 bytes
+/Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/dist/life-core-aware.bin 319874 bytes
