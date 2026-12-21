@@ -4,31 +4,40 @@
 
 > 这是**本地视觉原型 + 打包验证**，不是已安装到手环的表盘。不连接蓝牙、不读取健康数据、不安装到真实设备。
 
+> **V1.1 修订（Issue #4）**：按用户确认的视觉方向，仅重做 **Dormant（凝聚态）** 与 **Active（舒展态）**；**Aware、Calm 完整保留原版**（字节级与输出均未变，见 `aware-calm-unchanged-evidence.md`）。原版 Dormant/Active 资产备份于 `_archive_v1/`。
+
 ## 四态
 
-| 状态 | 视觉特征 | 预览 |
-|---|---|---|
-| **Dormant** 休眠 | 核心收拢、低亮度、银蓝，极轻微呼吸 | `previews/dormant-active.png` |
-| **Aware** 感知 | 核心亮起、青蓝脉冲、少量感知波纹 | `previews/aware-active.png` |
-| **Active** 活跃 | 形变最大、青蓝+紫能量增强、少量粒子 | `previews/active-active.png` |
-| **Calm** 平静 | 核心舒展、青蓝+银白过渡、缓慢呼吸 | `previews/calm-active.png` |
+| 状态 | 视觉特征 | 版本 | 预览 |
+|---|---|---|---|
+| **Dormant** 休眠｜凝聚态 | 向内收拢的紧凑半透明体、微弱青蓝光核、低频呼吸、极少内部光流 | **V1.1 重做** | `previews/dormant-active.png` |
+| **Aware** 感知 | 核心亮起、青蓝脉冲、少量感知波纹 | 原版锁定 | `previews/aware-active.png` |
+| **Active** 活跃｜舒展态 | 同一核心向外舒展少量柔软弧线、更明亮青蓝核、缓慢环绕，无爆炸/高速粒子 | **V1.1 重做** | `previews/active-active.png` |
+| **Calm** 平静 | 核心舒展、青蓝+银白过渡、缓慢呼吸 | 原版锁定 | `previews/calm-active.png` |
 
-四态共享同一构图：顶部大号时间、下方状态标签、居中的有机生命核心、底部克制的电量。差异只来自核心的**形态、亮度、波纹/粒子强度**，确保它们是"同一个生命体"的不同状态。每种状态另有独立的极简 AOD 预览：`previews/<state>-aod.png`。
+四态共享同一构图：顶部大号时间、下方状态标签、居中的有机生命核心、底部克制的电量。差异只来自核心的**姿态、亮度、内部光流/外层结构动态**，确保它们是"同一个生命体"的不同状态。每种状态另有独立的极简 AOD 预览：`previews/<state>-aod.png`。
+
+另提供四态并排对比图：`previews/four-states-active.png`、`previews/four-states-aod.png`（用于验收"同一生命体、差异清晰克制"）。
 
 ## 目录结构
 
 ```
 life-core/
 ├── scripts/                 # 生成脚本（在 toolkit 仓库内运行）
-│   ├── generate-life-core-assets.ts
+│   ├── generate-life-core-assets.ts      # V1.0 四态原始生成器
+│   ├── generate-life-core-v11.ts         # V1.1 仅重做 dormant/active
 │   └── render-life-core-screenshots.ts
 ├── states/
-│   ├── dormant/{manifest.json,layout.json,assets/}
-│   ├── aware/...
-│   ├── active/...
-│   └── calm/...
-├── previews/                # 8 张 212×520 预览（4 active + 4 AOD）
-├── verification.log         # validate/build/package/inspect 真实输出
+│   ├── dormant/{manifest.json,layout.json,assets/}   # V1.1 凝聚态
+│   ├── aware/...                        # 原版锁定
+│   ├── active/...                       # V1.1 舒展态
+│   └── calm/...                         # 原版锁定
+├── previews/                # 单态 212×520 预览 + 四态并排对比图
+├── _archive_v1/             # 原版 Dormant/Active 备份（回滚用）
+├── .aware-calm-baseline.sha256           # 修订前 Aware/Calm 源文件哈希
+├── aware-calm-unchanged-evidence.md      # 未改动三重证据
+├── verification.log         # V1.0 验证输出
+├── verification-v11.log     # V1.1 验证输出（四态）
 └── README.md
 ```
 
@@ -46,10 +55,10 @@ life-core/
 命令在 Band 10 Toolkit 仓库根目录执行（脚本用 `npx tsx`）：
 
 ```bash
-# 1) 生成四态素材（写入本仓库 states/<state>/）
-npx tsx scripts/generate-life-core-assets.ts
+# 1) V1.1 仅重做 Dormant/Active（不会触碰 Aware/Calm）
+npx tsx scripts/generate-life-core-v11.ts
 
-# 2) 生成 8 张 212×520 预览图（写入本仓库 previews/）
+# 2) 生成 8 张单态 212×520 预览图（重渲染四态，写入本仓库 previews/）
 npx tsx scripts/render-life-core-screenshots.ts
 
 # 3) 对某一态执行工具链校验 / 构建 / 打包 / 检查
@@ -63,9 +72,22 @@ npx tsx cli/index.ts inspect  ../repo/examples/life-core/states/dormant/dist/lif
 
 ## 输出文件
 
-- 预览：`previews/<state>-active.png`、`previews/<state>-aod.png`（均 212×520）
+- 单态预览：`previews/<state>-active.png`、`previews/<state>-aod.png`（均 212×520）
+- 并排对比：`previews/four-states-active.png`、`previews/four-states-aod.png`
 - 打包产物：`states/<state>/dist/life-core-<state>.face` 与 `.bin`（构建中间产物，不入库）
-- 验证日志：`verification.log`
+- 验证日志：`verification.log`（V1.0）、`verification-v11.log`（V1.1）
+- 未改动证据：`aware-calm-unchanged-evidence.md` + `.aware-calm-baseline.sha256`
+
+## V1.1 验证结果（Issue #4）
+
+| 状态 | 版本 | validate | build | package | inspect | face 大小 |
+|---|---|---|---|---|---|---|
+| dormant | V1.1 凝聚态 | PASS | PASS | PASS | PASS | 165016 B |
+| aware | 原版锁定 | PASS | PASS | PASS | PASS | 319874 B（未变） |
+| active | V1.1 舒展态 | PASS | PASS | PASS | PASS | 239849 B |
+| calm | 原版锁定 | PASS | PASS | PASS | PASS | 335322 B（未变） |
+
+Aware/Calm 未改动的三重证据：源文件哈希 92/92 一致、预览 PNG 输出哈希 4/4 一致、打包产物大小与 V1.0 记录完全一致。详见 `aware-calm-unchanged-evidence.md`。
 
 ## 静态稿 / 帧动画 / 实时切换 —— 能力边界（重要）
 

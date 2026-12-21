@@ -1,0 +1,250 @@
+===== Life Core V1.1 全流程验证 2026-12-21 17:35:21 CST =====
+工具链: Band 10 Toolkit commit 015545f | Node v22.23.4
+重做态: dormant(凝聚态,12帧) / active(舒展态,16帧) | 锁定态: aware/calm
+
+##### dormant #####
+✓ No validation issues
+12 widgets · 39 assets · 587 KiB raw estimate
+validate exit=0
+✓ No validation issues
+✓ Build complete
+  Preview: /Users/leibao/LifeOnWrist/repo/examples/life-core/states/dormant/build/preview.png
+  FPRJ:    /Users/leibao/LifeOnWrist/repo/examples/life-core/states/dormant/build/fprj/life-core-dormant.fprj
+  GMF:     /Users/leibao/LifeOnWrist/repo/examples/life-core/states/dormant/build/gmf/wfDef.json
+build exit=0
+✓ No validation issues
+✓ Packaged with native (161.1 KiB)
+  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/dormant/dist/life-core-dormant.face
+  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/dormant/dist/life-core-dormant.bin
+  Native o66 packing is structurally round-tripped but still requires physical Band 10 verification.
+package exit=0
+Life Core · Dormant · ID 261201001
+Magic 5aa53412 · 161.1 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+  [0] image @ 46,126
+  [1] image @ 36,152
+  [2] image @ 34,466
+  [3] number @ 66,468 ← battery (0841)
+  [4] animation @ 20,172
+  [5] number @ 42,54 ← hour (0811)
+  [6] image @ 104,54
+  [7] number @ 120,54 ← minute (1011)
+Face 1: 4 elements, 9 definitions
+  [0] number @ 42,214 ← hour (0811)
+  [1] image @ 104,214
+  [2] number @ 120,214 ← minute (1011)
+  [3] image @ 20,300
+inspect exit=0
+total 328
+drwxr-xr-x 4 leibao staff    128 2026-12-21 17:35 .
+drwxr-xr-x 7 leibao staff    224 2026-12-21 17:35 ..
+-rw-r--r-- 1 leibao staff 165016 2026-12-21 17:35 life-core-dormant.bin
+-rw-r--r-- 1 leibao staff 165016 2026-12-21 17:35 life-core-dormant.face
+##### active #####
+✓ No validation issues
+12 widgets · 43 assets · 709 KiB raw estimate
+validate exit=0
+✖ [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":172,"threshold":50,"scope":"turn","targets":["/Users/leibao/LifeOnWrist/repo/examples/life-core/states/active/build"],"targetCount":1}
+build exit=1
+✖ [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":172,"threshold":50,"scope":"turn","targets":["/Users/leibao/LifeOnWrist/repo/examples/life-core/states/active/build"],"targetCount":1}
+package exit=1
+Life Core · Active · ID 261201003
+Magic 5aa53412 · 464.4 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+  [0] image @ 46,126
+  [1] image @ 36,152
+  [2] image @ 34,466
+  [3] number @ 66,468 ← battery (0841)
+  [4] animation @ 20,172
+  [5] number @ 42,54 ← hour (0811)
+  [6] image @ 104,54
+  [7] number @ 120,54 ← minute (1011)
+Face 1: 4 elements, 9 definitions
+  [0] number @ 42,214 ← hour (0811)
+  [1] image @ 104,214
+  [2] number @ 120,214 ← minute (1011)
+  [3] image @ 20,300
+inspect exit=0
+total 936
+drwxr-xr-x 4 leibao staff    128 2026-12-21 17:19 .
+drwxr-xr-x 7 leibao staff    224 2026-12-21 17:34 ..
+-rw-r--r-- 1 leibao staff 475575 2026-12-21 17:19 life-core-active.bin
+-rw-r--r-- 1 leibao staff 475575 2026-12-21 17:19 life-core-active.face
+##### active #####
+✓ No validation issues
+12 widgets · 43 assets · 709 KiB raw estimate
+validate exit=0
+✓ No validation issues
+✓ Build complete
+  Preview: /Users/leibao/LifeOnWrist/repo/examples/life-core/states/active/build/preview.png
+  FPRJ:    /Users/leibao/LifeOnWrist/repo/examples/life-core/states/active/build/fprj/life-core-active.fprj
+  GMF:     /Users/leibao/LifeOnWrist/repo/examples/life-core/states/active/build/gmf/wfDef.json
+build exit=0
+✓ No validation issues
+✓ Packaged with native (234.2 KiB)
+  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/active/dist/life-core-active.face
+  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/active/dist/life-core-active.bin
+  Native o66 packing is structurally round-tripped but still requires physical Band 10 verification.
+package exit=0
+Life Core · Active · ID 261201003
+Magic 5aa53412 · 234.2 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+  [0] image @ 46,126
+  [1] image @ 36,152
+  [2] image @ 34,466
+  [3] number @ 66,468 ← battery (0841)
+  [4] animation @ 20,172
+  [5] number @ 42,54 ← hour (0811)
+  [6] image @ 104,54
+  [7] number @ 120,54 ← minute (1011)
+Face 1: 4 elements, 9 definitions
+  [0] number @ 42,214 ← hour (0811)
+  [1] image @ 104,214
+  [2] number @ 120,214 ← minute (1011)
+  [3] image @ 20,300
+inspect exit=0
+total 472
+drwxr-xr-x 4 leibao staff    128 2026-12-21 17:36 .
+drwxr-xr-x 7 leibao staff    224 2026-12-21 17:36 ..
+-rw-r--r-- 1 leibao staff 239849 2026-12-21 17:36 life-core-active.bin
+-rw-r--r-- 1 leibao staff 239849 2026-12-21 17:36 life-core-active.face
+##### aware (锁定态，验证输出未变) #####
+✖ [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":172,"threshold":50,"scope":"turn","targets":["/Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/build"],"targetCount":1}
+build exit=1
+✖ [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":172,"threshold":50,"scope":"turn","targets":["/Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/build"],"targetCount":1}
+package exit=1
+Life Core · Aware · ID 261201002
+Magic 5aa53412 · 312.4 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+  [0] image @ 46,126
+  [1] image @ 36,152
+  [2] image @ 34,466
+  [3] number @ 66,468 ← battery (0841)
+  [4] animation @ 20,172
+  [5] number @ 42,54 ← hour (0811)
+  [6] image @ 104,54
+  [7] number @ 120,54 ← minute (1011)
+Face 1: 4 elements, 9 definitions
+  [0] number @ 42,214 ← hour (0811)
+  [1] image @ 104,214
+  [2] number @ 120,214 ← minute (1011)
+  [3] image @ 20,300
+inspect exit=0
+aware .face size = 319874 bytes
+##### calm (锁定态，验证输出未变) #####
+✖ [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":172,"threshold":50,"scope":"turn","targets":["/Users/leibao/LifeOnWrist/repo/examples/life-core/states/calm/build"],"targetCount":1}
+build exit=1
+✖ [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":172,"threshold":50,"scope":"turn","targets":["/Users/leibao/LifeOnWrist/repo/examples/life-core/states/calm/build"],"targetCount":1}
+package exit=1
+Life Core · Calm · ID 261201004
+Magic 5aa53412 · 327.5 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+  [0] image @ 46,126
+  [1] image @ 36,152
+  [2] image @ 34,466
+  [3] number @ 66,468 ← battery (0841)
+  [4] animation @ 20,172
+  [5] number @ 42,54 ← hour (0811)
+  [6] image @ 104,54
+  [7] number @ 120,54 ← minute (1011)
+Face 1: 4 elements, 9 definitions
+  [0] number @ 42,214 ← hour (0811)
+  [1] image @ 104,214
+  [2] number @ 120,214 ← minute (1011)
+  [3] image @ 20,300
+inspect exit=0
+calm .face size = 335322 bytes
+===== V1.0 基线对比（Issue #3 记录）=====
+aware: 基线 319874 B | calm: 基线 335322 B
+##### aware (锁定态，验证输出未变) #####
+✓ No validation issues
+✓ Build complete
+  Preview: /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/build/preview.png
+  FPRJ:    /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/build/fprj/life-core-aware.fprj
+  GMF:     /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/build/gmf/wfDef.json
+build exit=0
+✓ No validation issues
+✓ Packaged with native (312.4 KiB)
+  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/dist/life-core-aware.face
+  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/aware/dist/life-core-aware.bin
+  Native o66 packing is structurally round-tripped but still requires physical Band 10 verification.
+package exit=0
+Life Core · Aware · ID 261201002
+Magic 5aa53412 · 312.4 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+  [0] image @ 46,126
+  [1] image @ 36,152
+  [2] image @ 34,466
+  [3] number @ 66,468 ← battery (0841)
+  [4] animation @ 20,172
+  [5] number @ 42,54 ← hour (0811)
+  [6] image @ 104,54
+  [7] number @ 120,54 ← minute (1011)
+Face 1: 4 elements, 9 definitions
+  [0] number @ 42,214 ← hour (0811)
+  [1] image @ 104,214
+  [2] number @ 120,214 ← minute (1011)
+  [3] image @ 20,300
+inspect exit=0
+aware .face size = 319874 bytes
+##### calm (锁定态，验证输出未变) #####
+✓ No validation issues
+✓ Build complete
+  Preview: /Users/leibao/LifeOnWrist/repo/examples/life-core/states/calm/build/preview.png
+  FPRJ:    /Users/leibao/LifeOnWrist/repo/examples/life-core/states/calm/build/fprj/life-core-calm.fprj
+  GMF:     /Users/leibao/LifeOnWrist/repo/examples/life-core/states/calm/build/gmf/wfDef.json
+build exit=0
+✓ No validation issues
+✓ Packaged with native (327.5 KiB)
+  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/calm/dist/life-core-calm.face
+  /Users/leibao/LifeOnWrist/repo/examples/life-core/states/calm/dist/life-core-calm.bin
+  Native o66 packing is structurally round-tripped but still requires physical Band 10 verification.
+package exit=0
+Life Core · Calm · ID 261201004
+Magic 5aa53412 · 327.5 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+  [0] image @ 46,126
+  [1] image @ 36,152
+  [2] image @ 34,466
+  [3] number @ 66,468 ← battery (0841)
+  [4] animation @ 20,172
+  [5] number @ 42,54 ← hour (0811)
+  [6] image @ 104,54
+  [7] number @ 120,54 ← minute (1011)
+Face 1: 4 elements, 9 definitions
+  [0] number @ 42,214 ← hour (0811)
+  [1] image @ 104,214
+  [2] number @ 120,214 ← minute (1011)
+  [3] image @ 20,300
+inspect exit=0
+calm .face size = 335322 bytes
+===== V1.0 基线对比（Issue #3 记录）=====
+aware: 基线 319874 B | calm: 基线 335322 B
+===== face/bin SHA-256 一致性（全部四态）=====
+dormant: face/bin 哈希一致 = YES
+aware: face/bin 哈希一致 = YES
+active: face/bin 哈希一致 = YES
+calm: face/bin 哈希一致 = YES
+
+===== inspect 详情摘要（Magic / face record）====
+Magic 5aa53412 · 161.1 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+Face 1: 4 elements, 9 definitions
+Magic 5aa53412 · 464.4 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+Face 1: 4 elements, 9 definitions
+Magic 5aa53412 · 234.2 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+Face 1: 4 elements, 9 definitions
+Magic 5aa53412 · 312.4 KiB · 2 face record(s) · legacy layout
+Face 0: 8 elements, 19 definitions
+Face 1: 4 elements, 9 definitions
+
+===== 四态验证结果汇总 =====
+状态         validate  build     package   inspect   face大小      
+dormant    PASS      PASS      PASS      PASS      165016B     
+aware      PASS      PASS      PASS      PASS      319874B     
+active     PASS      PASS      PASS      PASS      239849B     
+calm       PASS      PASS      PASS      PASS      335322B     
+
+===== 完成时间 2026-12-21 17:38:12 CST =====

@@ -132,13 +132,9 @@
           "assets/core/frame-08.png",
           "assets/core/frame-09.png",
           "assets/core/frame-10.png",
-          "assets/core/frame-11.png",
-          "assets/core/frame-12.png",
-          "assets/core/frame-13.png",
-          "assets/core/frame-14.png",
-          "assets/core/frame-15.png"
+          "assets/core/frame-11.png"
         ],
-        "intervalMs": 220,
+        "intervalMs": 340,
         "repeat": 0,
         "x": 20,
         "y": 172,

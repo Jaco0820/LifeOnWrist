@@ -136,13 +136,9 @@
           "assets/core/frame-12.png",
           "assets/core/frame-13.png",
           "assets/core/frame-14.png",
-          "assets/core/frame-15.png",
-          "assets/core/frame-16.png",
-          "assets/core/frame-17.png",
-          "assets/core/frame-18.png",
-          "assets/core/frame-19.png"
+          "assets/core/frame-15.png"
         ],
-        "intervalMs": 160,
+        "intervalMs": 210,
         "repeat": 0,
         "x": 20,
         "y": 172,
