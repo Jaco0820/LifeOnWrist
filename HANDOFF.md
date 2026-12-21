@@ -80,3 +80,10 @@ cat handoff/snapshot.json
 ---
 
 **恢复方式总结**：`git fetch origin` → `bash handoff/scripts/resume-check.sh` → 读 `handoff/05-resume.md` → 从待办清单里选一项，其余信息按需查阅本表。仓库就是全部记忆，本地路径可重建、可核验。
+
+
+## 2026-12-21 用户最终封存决定（补充）
+
+用户认为 Aware V1.2 动画视觉效果不理想，决定暂时停止，日后有空再继续。V1.2 代码、预览、构建日志和交接资料全部保留为历史实验档案，不视为视觉验收通过；不得自动推广到其余三态或安装到真机。GitHub Issue #7 已关闭（not planned），未来用户重新提出时再开新任务。
+
+**真机事实更正**：Aware V1.0（Release `life-core-aware-v1.0.0-test`）已成功安装到用户的小米手环10；用户报告显示、动画及基本运行均正常。当前真机回退基线是已安装的 Aware V1.0，而不是“从未安装任何表盘”。
