@@ -1,0 +1,54 @@
+name: CI失败自动建单
+
+on:
+  workflow_run:
+    workflows: ["项目基础检查"]
+    types: [completed]
+
+permissions:
+  issues: write
+
+jobs:
+  create-fix-task:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create a deduplicated repair issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          title="[阻塞] CI检查失败：${WORKFLOW_NAME}（run ${RUN_ID}）"
+          existing="$(gh issue list --repo "$GH_REPO" --state open --search "$title" --json title --jq 'length')"
+          if [ "$existing" != "0" ]; then
+            echo "A matching open repair issue already exists; skipping duplicate."
+            exit 0
+          fi
+          body="$(cat <<EOF
+          ## 自动检查失败
+
+          - Workflow: ${WORKFLOW_NAME}
+          - Branch: ${HEAD_BRANCH}
+          - Commit: ${HEAD_SHA}
+          - Run: ${RUN_URL}
+
+          ## WorkBuddy处理要求
+          1. 读取失败的 Actions 日志，定位根因。
+          2. 在本 Issue 留言说明复现步骤和修复计划。
+          3. 修复后提交代码，并附 commit SHA、验证命令和结果。
+          4. 不执行未经用户批准的高风险系统或手环操作。
+
+          ## 验收标准
+          - 失败原因已解释；
+          - 对应检查重新运行通过；
+          - 修复证据已记录。
+          EOF
+          )"
+          gh issue create --repo "$GH_REPO" --title "$title" --body "$body"
