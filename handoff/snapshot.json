@@ -87,7 +87,7 @@
     "P1": "done",
     "P2": "done",
     "P3": "done (prototype + V1.1 revision + Aware V1.2 layout)",
-    "P4": "not started (requires explicit user authorization)",
+    "P4": "partially completed: user successfully installed Aware V1.0 on real Xiaomi Smart Band 10 and confirmed display/animation/basic operation; V1.2 not installed",
     "P5": "not started",
     "P6": "not started"
   },
@@ -98,7 +98,7 @@
     {"number": 4, "title": "[视觉修订] 重做 Dormant/Active，锁定原版 Aware/Calm", "state": "open", "commit": "c1b3c4f", "report_comment": 7908146082},
     {"number": 5, "title": "[真机安装准备] 仅构建 Aware 测试表盘并核验安全安装路径", "state": "open", "commit": "c21f3e7", "report_comment": 7908455118},
     {"number": 6, "title": "[安装路径修正] 验证 Notify 临时卸载 Mi Fitness、安装后恢复官方管理的可行性", "state": "open", "commit": "d484830", "report_comment": 7908889664},
-    {"number": 7, "title": "[视觉布局 V1.2] 中央生命动画 + 顶部/底部数据 + 独立 AOD", "state": "open", "commit": "3d73c90", "report_comment": 7914959909}
+    {"number": 7, "title": "[视觉布局 V1.2] 中央生命动画 + 顶部/底部数据 + 独立 AOD", "state": "closed (not_planned; archived after user rejected visual direction)", "commit": "3d73c90", "report_comment": 7914959909}
   ],
   "states": [
     {"dir": "states/dormant", "version": "V1.1 凝聚态", "face": "life-core-dormant.face", "face_bytes": 165016, "chain": "PASS"},
@@ -132,7 +132,7 @@
     ".face structural round-trip and download SHA-256 match"
   ],
   "unverified": [
-    "physical M2456B1 / firmware 3.1.33 display",
+    "physical M2456B1 / firmware 3.1.33 display for V1.2 (V1.0 Aware was installed and user confirmed basic display/animation works)",
     "AOD brightness, animation smoothness, power draw, burn-in",
     "on-device data source refresh",
     "Notify / Mi Fitness permission & uninstall switching",
@@ -144,8 +144,8 @@
     "stop_conditions": ["reset", "pair as new", "unbind", "remove device", "factory reset", "re-pair prompt", "original device missing after reinstall"]
   },
   "next_steps": [
-    "user visually accepts previews/aware-v12-side-by-side.png",
-    "promote V1.2 layout to Dormant / Active / Calm",
+    "pause V1.2 visual direction (user found animation unsatisfactory); wait for user to propose a new direction",
+    "only consider Dormant / Active / Calm after new visual direction is explicitly approved",
     "state machine offline simulation",
     "npm audit assessment & WORKFLOW.md private/public fix",
     "P4 physical install (explicit authorization)",
